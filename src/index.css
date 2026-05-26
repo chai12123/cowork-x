@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ── */
+@theme {
+  --font-display: "Noto Serif Thai", serif;
+  --font-body: "IBM Plex Sans Thai", sans-serif;
+  --font-accent: "Instrument Serif", serif;
+
+  --color-bg: hsl(0 0% 4%);
+  --color-surface: hsl(20 14% 8%);
+  --color-text-primary: hsl(30 20% 96%);
+  --color-muted: hsl(25 8% 55%);
+  --color-stroke: hsl(20 12% 14%);
+  --color-accent: hsl(18 88% 55%);
+  --color-accent-glow: hsl(22 95% 62%);
+}
+
+/* ── Base ── */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+/* Kill browser default blue focus outline globally — components use focus-visible:ring instead */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-glow);
+  outline-offset: 2px;
+}
+
+/* ── Custom Animations ── */
+@keyframes node-draw {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(18 88% 55% / 0.3), 0 0 60px hsl(18 88% 55% / 0.1); }
+  50% { box-shadow: 0 0 30px hsl(18 88% 55% / 0.5), 0 0 80px hsl(18 88% 55% / 0.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes role-fade {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-node-draw {
+  animation: node-draw 1.5s ease-out forwards;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+/* ── Selection ── */
+::selection {
+  background: hsl(18 88% 55% / 0.3);
+  color: hsl(30 20% 96%);
+}
